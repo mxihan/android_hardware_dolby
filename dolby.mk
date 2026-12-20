@@ -19,23 +19,15 @@ DOLBY_PATH := hardware/dolby
 
 # Soong Namespace
 PRODUCT_SOONG_NAMESPACES += \
-   $(DOLBY_PATH)
-
-# SEPolicy
-BOARD_VENDOR_SEPOLICY_DIRS += $(DOLBY_PATH)/sepolicy/vendor
-
-# HIDL
-DEVICE_FRAMEWORK_COMPATIBILITY_MATRIX_FILE += $(DOLBY_PATH)/configs/vintf/dolby_framework_matrix.xml
-DEVICE_MANIFEST_FILE += \
-    $(DOLBY_PATH)/configs/vintf/vendor.dolby.hardware.dms@2.0-service.xml \
-    $(DOLBY_PATH)/configs/vintf/vendor.dolby.media.c2@1.0-service.xml
+    $(DOLBY_PATH)
 
 # Build codec2 packages
 PRODUCT_PACKAGES += \
     libavservices_minijail.vendor \
     libcodec2_hidl@1.2.vendor \
     libstagefright_foundation-v33 \
-    libcodec2_soft_common.vendor
+    libcodec2_soft_common.vendor \
+    libsfplugin_ccodec_utils.vendor
 
 # Configs
 PRODUCT_COPY_FILES += \
@@ -45,10 +37,8 @@ PRODUCT_COPY_FILES += \
 # Dolby
 PRODUCT_VENDOR_PROPERTIES += \
     ro.vendor.dolby.dax.version=DAX3_3.7.0.8_r1 \
-    ro.audio.spatializer_enabled=true \
     ro.vendor.audio.dolby.dax.support=true \
     ro.vendor.audio.dolby.surround.enable=true \
-    ro.audio.spatializer_transaural_enabled_default=false \
     vendor.audio.dolby.ds2.enabled=false \
     vendor.audio.dolby.ds2.hardbypass=false
 
@@ -82,6 +72,4 @@ PRODUCT_PACKAGES += \
     libdlbvol \
     libswdap \
     libswgamedap \
-    libswspatializer \
-    libswvqe 
-
+    libswvqe

@@ -35,7 +35,7 @@ android_app {
     ],
 
     required: [
-        "preinstalled-packages-platform-dolby.xml",
+        "preinstalled-packages-platform-lunaris-dolby.xml",
         "privapp-permissions-dolby.xml",
     ],
 
@@ -45,8 +45,8 @@ android_app {
 }
 
 prebuilt_etc {
-    name: "preinstalled-packages-platform-dolby.xml",
-    src: "preinstalled-packages-platform-dolby.xml",
+    name: "preinstalled-packages-platform-lunaris-dolby.xml",
+    src: "preinstalled-packages-platform-lunaris-dolby.xml",
     sub_dir: "sysconfig",
     system_ext_specific: true,
 }
